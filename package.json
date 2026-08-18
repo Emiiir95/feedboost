@@ -1,6 +1,6 @@
 {
   "name": "feedboost",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "scripts": {
     "prepare": "lefthook install || true",
     "bootstrap": "docker info > /dev/null 2>&1 || (echo '❌ Docker is not running. Please start Docker Desktop first.' && exit 1) && ([ -f .env ] || cp .env.dist .env) && ([ -f .env.test ] || cp .env.test.dist .env.test) && pnpm install && pnpm docker:start && (i=0; until docker compose exec -T postgres pg_isready -U postgres >/dev/null 2>&1; do i=$((i+1)); if [ $i -ge 60 ]; then echo '❌ Postgres is not ready after 60s.' && exit 1; fi; sleep 1; done) && pnpm migration:run && pnpm generate-sdk",
