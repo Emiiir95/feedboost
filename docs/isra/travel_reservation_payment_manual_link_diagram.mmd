@@ -1,0 +1,43 @@
+sequenceDiagram
+    actor User as Utilisateur Back-office
+    participant UI as Interface Back-office
+    participant API as API Backend
+    participant Stripe as Stripe API
+    participant DB as Database
+
+    User->>UI: Clique "Générer lien de paiement"
+    UI->>UI: Ouvre formulaire avec montant & description
+    User->>UI: Remplit et soumet formulaire
+    UI->>API: POST /api/isra/admin/travel-reservation/{id}/generate-payment-link<br/>(amount, description)
+    
+    API->>DB: Charge TravelReservation & Travel & User
+    DB-->>API: Entités récupérées
+    
+    API->>API: Initialise Stripe avec clé secrète
+    API->>Stripe: Récupère/crée client Stripe par email
+    Stripe-->>API: Customer ID
+    
+    API->>Stripe: Crée Checkout Session<br/>(montant, devise EUR, métadonnées)
+    Stripe-->>API: Session créée (ID, URL)
+    
+    API->>Stripe: Attache métadonnées à Payment Intent
+    Stripe-->>API: Confirmation
+    
+    API->>DB: Crée enregistrement TravelReservationPayment<br/>(status: WAITING_FOR_PAYMENT, source: stripe, URL)
+    DB-->>API: Payment enregistré (ID)
+    
+    API-->>UI: 201 { paymentUrl, paymentId }
+    UI->>User: Affiche lien de paiement, copie-bouton
+    User->>UI: Copie lien ou clique pour accéder
+    
+    Note over User,Stripe: Flux paiement client Stripe
+    User->>Stripe: Accède à Checkout Session URL
+    User->>Stripe: Complète paiement
+    Stripe-->>API: Webhook checkout.session.completed
+    API->>DB: Met à jour TravelReservationPayment (status: PAID)
+    
+    rect rgb(200, 220, 240)
+    Note over Stripe,API: Session expiration
+    Stripe-->>API: Webhook checkout.session.expired
+    API->>DB: Met à jour TravelReservationPayment (status: FAILED)
+    end

@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+@import 'uniwind';
+
+@theme {
+  /* App colors */
+  --color-primary: #2C3E6B;
+  --color-primary-foreground: #FFFFFF;
+  --color-background: #F4F9FF;
+  --color-foreground: #1A1A2E;
+  --color-accent: #4ECDC4;
+  --color-accent-foreground: #FFFFFF;
+  --color-danger: #FF6B6B;
+  --color-destructive: #FF6B6B;
+  --color-warning: #FFD700;
+  --color-muted: #8E99A4;
+  --color-muted-foreground: #8E99A4;
+
+  /* Card */
+  --color-card: #FFFFFF;
+  --color-card-foreground: #1A1A2E;
+
+  /* Border */
+  --color-border: #E2E8F0;
+
+  /* Secondary */
+  --color-secondary: #E2E8F0;
+  --color-secondary-foreground: #2C3E6B;
+
+  /* Font */
+  --font-nunito: 'Nunito';
+}

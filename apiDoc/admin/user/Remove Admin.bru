@@ -1,0 +1,24 @@
+meta {
+  name: Remove Admin
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{url}}/admin/user/{{userId}}/remove-admin
+  body: none
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  User - Remove admin rights
+}

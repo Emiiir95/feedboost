@@ -1,0 +1,42 @@
+meta {
+  name: Upsert
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{url}}/admin/website-information
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "name": "string",
+    "email": "user@example.com",
+    "address": "string",
+    "phone": "string",
+    "website": "https://example.com",
+    "googleMapsLink": "https://example.com",
+    "facebookLink": "https://example.com",
+    "youtubeLink": "https://example.com",
+    "instagramLink": "https://example.com",
+    "twitterLink": "https://example.com",
+    "whatsappLink": "https://example.com",
+    "linkedinLink": "https://example.com"
+  }
+}
+
+docs {
+  Website Information - Upsert
+}

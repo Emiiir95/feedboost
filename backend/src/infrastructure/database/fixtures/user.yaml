@@ -1,0 +1,21 @@
+entity: user
+items:
+  admin_user:
+    id: 'adcd1f2e-be09-436e-a5ab-e62c12add699'
+    email: 'admin@mail.com'
+    password: '$2a$12$cUCtok33e2U32eqQE7.UnufK1yBHgr0DKHag3VmCjHsCk2R2Fj6jy'
+    role: 'ADMIN'
+    permissions: []
+    firstName: 'Admin'
+    lastName: 'User'
+    phoneNumber: null
+    newsletter: false
+    termsOfUseAcceptationDate: null
+    stripeCustomerId: null
+    emailVerified: true
+    billingAddress: null
+    billingAddressComplement: null
+    billingCity: null
+    billingPostalCode: null
+    billingCountry: null
+    preferredLanguage: ''

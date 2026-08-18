@@ -1,0 +1,38 @@
+meta {
+  name: Create
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{url}}/admin/blogpost
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "slug": "string",
+    "status": "DRAFT",
+    "title": "string",
+    "extract": "string",
+    "content": "string",
+    "imageUrl": "https://example.com",
+    "videoUrl": "https://example.com",
+    "lang": "fr",
+    "tags": []
+  }
+}
+
+docs {
+  Blogpost - Create blogpost
+}

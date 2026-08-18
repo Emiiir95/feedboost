@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "setup": "pnpm run bootstrap",
+    "run": "pnpm dev:be & pnpm dev:be-queue-consumer & pnpm dev:bo",
+    "archive": ""
+  },
+  "runScriptMode": "nonconcurrent"
+}

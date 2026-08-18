@@ -1,0 +1,35 @@
+{
+  "ENTITY_CREATED": "Entité créée avec succès",
+  "ENTITY_DELETED": "Entité supprimée avec succès",
+  "ENTITY_UPDATED": "Entité mise à jour avec succès",
+
+  "ACCOUNT_VALIDATED": "Compte validé avec succès",
+
+  "ADMIN_RIGHTS_REMOVED": "Droits administrateur retirés avec succès",
+
+  "BLOGPOST_CREATED": "Article créé avec succès",
+  "BLOGPOST_DELETED": "Article supprimé avec succès",
+  "BLOGPOST_UPDATED": "Article mis à jour avec succès",
+
+  "DOCUMENT_VALIDATED": "Document validé avec succès",
+
+  "EMAIL_SENT": "Email envoyé avec succès",
+
+  "INVITATION_CREATED": "Invitation créée avec succès",
+  "INVITATION_DELETED": "Invitation supprimée avec succès",
+  "INVITATION_REGISTERED": "Inscription depuis invitation effectuée avec succès",
+  "INVITATION_RESENT": "Invitation renvoyée avec succès",
+  "INVITATION_UPDATED": "Invitation mise à jour avec succès",
+
+  "JOB_DISPATCHED": "Job ajouté à la queue avec succès",
+
+  "MEDIA_CREATED": "Média créé avec succès",
+  "MEDIA_DELETED": "Média supprimé avec succès",
+
+  "PASSWORD_RESET_REQUESTED": "Demande de réinitialisation envoyée",
+  "PASSWORD_RESET_SUCCESS": "Mot de passe réinitialisé avec succès",
+
+  "PAYMENT_PROCESSED": "Paiement traité avec succès",
+
+  "USER_UPDATED": "Utilisateur mis à jour avec succès"
+}

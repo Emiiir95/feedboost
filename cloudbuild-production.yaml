@@ -1,0 +1,65 @@
+# Cloud Build configuration for PRODUCTION with Docker layer caching
+#
+# Prerequisites (run once per project):
+# 1. Create Artifact Registry repository:
+#    gcloud artifacts repositories create docker-cache \
+#      --repository-format=docker \
+#      --location=europe-west1 \
+#      --project=${YOUR_PROJECT_ID} \
+#      --description="Docker build cache for production"
+#
+# 2. Grant Cloud Build access to Artifact Registry (usually already set):
+#    gcloud projects add-iam-policy-binding ${YOUR_PROJECT_ID} \
+#      --member="serviceAccount:$(gcloud projects describe ${YOUR_PROJECT_ID} --format='value(projectNumber)')@cloudbuild.gserviceaccount.com" \
+#      --role="roles/artifactregistry.writer"
+
+steps:
+  # Pull cached image for layer reuse (ignore if not exists)
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'pull-cache'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        docker pull europe-west1-docker.pkg.dev/${PROJECT_ID}/docker-cache/seoul:latest || exit 0
+
+  # Build with BuildKit and cache
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build'
+    args:
+      - 'build'
+      - '--cache-from=europe-west1-docker.pkg.dev/${PROJECT_ID}/docker-cache/seoul:latest'
+      - '-t=europe-west1-docker.pkg.dev/${PROJECT_ID}/docker-cache/seoul:${_RELEASE_TAG}'
+      - '-t=europe-west1-docker.pkg.dev/${PROJECT_ID}/docker-cache/seoul:${COMMIT_SHA}'
+      - '-t=europe-west1-docker.pkg.dev/${PROJECT_ID}/docker-cache/seoul:latest'
+      - '--build-arg=BUILDKIT_INLINE_CACHE=1'
+      - '.'
+    env:
+      - 'DOCKER_BUILDKIT=1'
+    waitFor:
+      - 'pull-cache'
+
+# Push images to Artifact Registry
+images:
+  - 'europe-west1-docker.pkg.dev/${PROJECT_ID}/docker-cache/seoul:${_RELEASE_TAG}'
+  - 'europe-west1-docker.pkg.dev/${PROJECT_ID}/docker-cache/seoul:${COMMIT_SHA}'
+  - 'europe-west1-docker.pkg.dev/${PROJECT_ID}/docker-cache/seoul:latest'
+
+# Build options
+options:
+  # Use high-CPU machine for faster parallel builds
+  machineType: 'E2_HIGHCPU_8'
+  # Enable BuildKit
+  env:
+    - 'DOCKER_BUILDKIT=1'
+  # Use SSD for faster I/O
+  diskSizeGb: 100
+  # Enable logging
+  logging: CLOUD_LOGGING_ONLY
+
+# Increase timeout for first build (no cache) - 30 minutes
+timeout: '1800s'
+
+# Substitutions (can be overridden via --substitutions)
+substitutions:
+  _RELEASE_TAG: 'latest'

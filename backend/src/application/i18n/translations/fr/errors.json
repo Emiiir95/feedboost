@@ -1,0 +1,53 @@
+{
+  "INTERNAL_SERVER_ERROR": "Erreur interne du serveur",
+  "INTERNAL_SERVER_ERROR_BLOGPOST_CREATE": "Échec de la création de l'article",
+  "INTERNAL_SERVER_ERROR_BLOGPOST_UPDATE": "Échec de la mise à jour de l'article",
+  "INTERNAL_SERVER_ERROR_EDITORIAL": "Échec de la mise à jour du contenu éditorial",
+  "INTERNAL_SERVER_ERROR_INVITATION_CREATE": "Échec de la création de l'invitation",
+  "INTERNAL_SERVER_ERROR_INVITATION_DELETE": "Échec de la suppression de l'invitation",
+
+  "BAD_REQUEST": "La requête est invalide",
+  "BAD_REQUEST_INVALID_DATA": "Données fournies invalides",
+  "BAD_REQUEST_INVALID_PASSWORD_COMPLEXITY": "Le mot de passe ne respecte pas les critères de complexité",
+  "BAD_REQUEST_MISSING_STRIPE_SIGNATURE": "Signature Stripe manquante",
+  "BAD_REQUEST_WEBHOOK_SIGNATURE_VERIFICATION_FAILED": "La vérification de la signature du webhook a échoué",
+
+  "UNAUTHORIZED": "Vous devez être connecté pour accéder à cette ressource",
+  "UNAUTHORIZED_CURRENT_USER_NOT_FOUND": "Utilisateur actuel non trouvé",
+  "UNAUTHORIZED_INVALID_JWT": "Token JWT invalide",
+  "UNAUTHORIZED_INVALID_TOKEN": "Token invalide",
+  "UNAUTHORIZED_TOKEN_NOT_FOUND": "Token non trouvé",
+  "UNAUTHORIZED_TOKEN_EXPIRED": "Token expiré",
+
+  "PAYMENT_REQUIRED": "Un paiement est requis pour accéder à cette ressource",
+  "PAYMENT_REQUIRED_NOT_PAID": "Le paiement n'a pas été effectué",
+
+  "FORBIDDEN": "Vous n'avez pas les permissions nécessaires pour accéder à cette ressource",
+  "FORBIDDEN_MODULE_ACCESS_DENIED": "Vous n'avez pas les permissions nécessaires pour accéder à ce module",
+  "FORBIDDEN_NOT_ALLOWED": "Action non autorisée pour cet utilisateur",
+  "FORBIDDEN_TOKEN_TYPE_MISMATCH": "Type de token invalide",
+  "FORBIDDEN_TOKEN_USER_MISMATCH": "Token non associé à cet utilisateur",
+
+  "NOT_FOUND": "La ressource demandée n'a pas été trouvée",
+  "NOT_FOUND_BLOGPOST": "Article non trouvé",
+  "NOT_FOUND_DONATION": "Don non trouvé",
+  "NOT_FOUND_EDITORIAL": "Contenu éditorial non trouvé",
+  "NOT_FOUND_INVITATION": "Invitation non trouvée",
+  "NOT_FOUND_LOGIN": "Utilisateur / mot de passe non trouvés",
+  "NOT_FOUND_PICTURE": "Image non trouvée",
+  "NOT_FOUND_TAG": "Tag non trouvé",
+  "NOT_FOUND_USER": "Utilisateur non trouvé",
+
+  "CONFLICT": "Un conflit a été détecté",
+  "CONFLICT_ACCOUNT_ALREADY_VALIDATED": "Ce compte a déjà été validé",
+  "CONFLICT_BLOGPOST_SLUG_EXISTS": "Ce slug d'article existe déjà",
+  "CONFLICT_EMAIL_TAKEN": "Cette adresse email est déjà utilisée",
+  "CONFLICT_INVITATION_EMAIL_TAKEN": "Une invitation pour cette adresse email existe déjà",
+  "CONFLICT_USER_ALREADY_ADMIN": "Cet utilisateur est déjà administrateur",
+
+  "DEPENDENCY_FAILED": "Échec d'une dépendance externe",
+  "DEPENDENCY_FAILED_GOOGLE_PLACES": "Échec de la connexion à Google Places",
+
+  "TOO_MANY_REQUESTS": "Trop de requêtes ont été envoyées",
+  "TOO_MANY_REQUESTS_RATE_LIMIT_EXCEEDED": "Le nombre de requêtes a dépassé la limite"
+}

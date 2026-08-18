@@ -1,0 +1,25 @@
+meta {
+  name: Validate Account
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{url}}/public/auth/validate-account
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "token": "validation_token_123"
+  }
+}
+
+docs {
+  Auth - Validate account
+}

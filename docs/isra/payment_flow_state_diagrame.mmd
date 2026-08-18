@@ -1,0 +1,83 @@
+flowchart LR
+
+    %% ========= COLONNE CENTRALE : FLUX PAIEMENT =========
+    subgraph Centre[Flux principal du paiement]
+        WAITING([WAITING_FOR_PAYMENT<br/>stripe: requires_payment_method<br/>───<br/>amount: X<br/>paidAmount: 0<br/>refundedAmount: 0])
+        REQCONF[[stripe: requires_confirmation]]
+        REQACTION[[stripe: requires_action]]
+        PROCESSING([PROCESSING<br/>stripe: processing<br/>───<br/>amount: X<br/>paidAmount: 0<br/>refundedAmount: 0])
+        SUCCEEDED([SUCCEEDED<br/>───<br/>amount: X<br/>paidAmount: X<br/>refundedAmount: Y])
+        FAILED([FAILED<br/>───<br/>amount: X<br/>paidAmount: 0<br/>refundedAmount: 0])
+    end
+
+    %% Transitions CB (synchrone - capture automatique)
+    WAITING -->|User saisit CB| REQCONF
+    REQCONF -->|3DS requis| REQACTION
+    REQCONF -->|Pas de 3DS| SUCCEEDED
+    REQACTION -->|User valide 3DS| SUCCEEDED
+
+    %% Transitions SEPA (asynchrone - prélèvement bancaire)
+    WAITING -->|User active prélèvement SEPA| PROCESSING
+    PROCESSING -->|Banque confirme| SUCCEEDED
+    PROCESSING -->|Rejet bancaire| FAILED
+
+    %% Échecs CB
+    WAITING -->|échec / abandon| FAILED
+    REQCONF -->|échec confirmation| FAILED
+    REQACTION -->|3DS échoué / timeout| FAILED
+
+    %% ========= COLONNE GAUCHE : REFUNDS =========
+    subgraph Left[Refunds]
+        NEEDREFUND([NEED_TO_REFUND<br/>───<br/>amount: -X<br/>paidAmount: 0<br/>refundedAmount: 0])
+        REFUNDED([REFUNDED<br/>───<br/>amount: X ou -X<br/>paidAmount: X ou 0<br/>refundedAmount: X])
+    end
+
+    %% Liens refunds depuis SUCCEEDED
+    SUCCEEDED -->|Refund partiel<br/>Y augmente| SUCCEEDED
+    SUCCEEDED -->|Refund total<br/>Y = X| REFUNDED
+
+    %% Liens NEED_TO_REFUND (créé lors annulation avec dette Feedboost)
+    NEEDREFUND -->|Remboursement manuel effectué| REFUNDED
+
+    %% ========= COLONNE DROITE : DISPUTES =========
+    subgraph Right[Disputes]
+        DISPUTING([DISPUTING<br/>Litige en cours])
+    end
+
+    %% Ouverture des litiges
+    SUCCEEDED -->|Litige ouvert| DISPUTING
+    REFUNDED -->|Litige sur montant restant| DISPUTING
+
+    %% Issue des litiges
+    DISPUTING -->|Litige perdu<br/>chargeback| REFUNDED
+    DISPUTING -->|Litige gagné<br/>aucun montant en plus remboursé| SUCCEEDED
+
+    %% ========= NOTE EXPLICATIVE =========
+    %%
+    %% FLUX CB (synchrone) :
+    %% - Paiement confirmé immédiatement après 3DS (ou sans 3DS)
+    %% - Pas de passage par PROCESSING
+    %%
+    %% FLUX SEPA (asynchrone) :
+    %% - Prélèvement initié → PROCESSING (attente 1-14 jours)
+    %% - Confirmation/rejet bancaire → SUCCEEDED/FAILED
+    %%
+    %% NEED_TO_REFUND est créé lors d'une annulation quand:
+    %% - Le client a payé manuellement (espèces, virement)
+    %% - Le remboursement Stripe a échoué
+    %% Le montant est NÉGATIF (amount: -X) pour indiquer une dette Feedboost envers le client
+
+    %% ========= STYLES =========
+    classDef main fill:#e3f3ff,stroke:#0c6ea8,stroke-width:1px,color:#000;
+    classDef greyed fill:#f0f0f0,stroke:#999,stroke-width:1px,color:#666;
+    classDef refund fill:#e4ffdf,stroke:#5da80c,stroke-width:1px,color:#000;
+    classDef needrefund fill:#fff3cd,stroke:#856404,stroke-width:1px,color:#000;
+    classDef dispute fill:#ffe2df,stroke:#a83b0c,stroke-width:1px,color:#000;
+    classDef failed fill:#ffcdd2,stroke:#c62828,stroke-width:1px,color:#000;
+
+    class WAITING,PROCESSING,SUCCEEDED main;
+    class FAILED failed;
+    class REFUNDED refund;
+    class NEEDREFUND needrefund;
+    class DISPUTING dispute;
+    class REQCONF,REQACTION greyed;

@@ -1,0 +1,34 @@
+{
+  "apps": [
+    {
+      "name": "backend",
+      "path": "backend",
+      "buildCommand": "pnpm build:be",
+      "testCommand": "pnpm test:be",
+      "testUnitCommand": "pnpm test:be:unit",
+      "testIntegrationCommand": "pnpm test:be:integration",
+      "hasTests": true,
+      "cloudRun": {
+        "enabled": true,
+        "serviceName": "app-backend"
+      }
+    },
+    {
+      "name": "back-office",
+      "path": "back-office",
+      "buildCommand": "pnpm build:bo",
+      "hasTests": false,
+      "cloudRun": {
+        "enabled": true,
+        "serviceName": "app-back-office"
+      }
+    }
+  ],
+  "gcp": {
+    "region": "europe-west1",
+    "projects": {
+      "staging": "project-staging",
+      "production": "project-production"
+    }
+  }
+}

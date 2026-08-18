@@ -1,0 +1,78 @@
+flowchart TD
+      subgraph RG["Regles d'annulation CGV"]
+          direction LR
+          RG1["RG01 >=30j : 100% rembourse -200euros frais"]
+          RG2["RG02 21-29j : 70% rembourse"]
+          RG3["RG03 8-20j : 40% rembourse"]
+          RG4["RG04 <7j : 0% rembourse"]
+      end
+
+      subgraph Variables["Variables"]
+          direction LR
+          V1["amountToKeep = frais a garder"]
+          V2["balance = totalPaidSucceeded - amountToKeep"]
+      end
+
+      A([POST /travel-reservation/:id/cancel]) --> B
+
+      subgraph Step1["1. calculateCancellation"]
+          B(Calculer daysUntilDeparture) --> B1(Determiner regle RG01-RG04)
+          B1 --> B2(Calculer refundPercentage)
+          B2 --> B3(Calculer amountToKeep<br/>= totalPrice * 1-refundPercentage + fixedFees)
+          B3 --> B4(Calculer amountToRefund<br/>= totalPrice - amountToKeep)
+      end
+
+      B4 --> C
+
+      subgraph Step2["2. analyzeFinancialSituation"]
+          C(Recuperer tous les paiements) --> C1(Calculer totalPaidSucceeded<br/>somme paiements SUCCEEDED)
+          C1 --> C3(Calculer totalPaidManual<br/>somme paiements manuels)
+          C3 --> C4(Calculer totalPaidStripe<br/>somme paiements Stripe)
+          C4 --> C5(Determiner balance<br/>= totalPaidSucceeded - amountToKeep)
+          C5 --> C6(Determiner balanceType)
+      end
+
+      C6 --> D{Balance?}
+
+      D -->|balance < 0| E[debt_from_client<br/>Client doit de l'argent]
+      D -->|balance = 0| F[no_action<br/>Equilibre]
+      D -->|balance > 0| G[refund_to_client<br/>On doit rembourser]
+
+      subgraph Scenario1["Scenario: debt_from_client"]
+          E --> E5(Creer paymentDue<br/>WAITING_FOR_PAYMENT)
+      end
+
+      subgraph Scenario2["Scenario: refund_to_client"]
+          G --> G1{Paiements SUCCEEDED Stripe?}
+          G1 -->|Oui| G2(Rembourser via Stripe<br/>montant = balance)
+          G1 -->|Non| G3(Paiement manuel uniquement)
+          G2 --> G4{Remboursement OK?}
+          G4 -->|Oui| G5(Rembourse)
+          G4 -->|Non| G6(Creer paymentDue<br/>NEED_TO_REFUND)
+          G3 --> G6
+      end
+
+      subgraph Scenario3["Scenario: no_action"]
+          F --> F3(Rien a faire)
+      end
+
+      E5 --> H
+      G5 --> H
+      G6 --> H
+      F3 --> H
+
+      subgraph Step3["3. Finalisation"]
+          H(Sauvegarder paymentDue si necessaire) --> H1(Update reservation status = CANCELED)
+          H1 --> H2(Ajouter historique)
+      end
+
+      H2 --> L([Retourner CancelTravelReservationResult])
+
+      %% Styles par scenario
+      classDef debtStyle fill:#ffcccc,stroke:#cc0000,stroke-width:2px
+      classDef refundStyle fill:#ccffcc,stroke:#00cc00,stroke-width:2px
+      classDef noActionStyle fill:#cce5ff,stroke:#0066cc,stroke-width:2px
+
+      class E,E5,Scenario1 debtStyle
+      class G,G1,G2,G3,G4,G5,G6,Scenario2 refundStyle
+      class F,F3,Scenario3 noActionStyle

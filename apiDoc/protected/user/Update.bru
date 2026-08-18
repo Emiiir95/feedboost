@@ -1,0 +1,38 @@
+meta {
+  name: Update
+  type: http
+  seq: 2
+}
+
+patch {
+  url: {{url}}/protected/user/me
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "firstName": "string",
+    "lastName": "string",
+    "phoneNumber": "string",
+    "newsletter": false,
+    "billingAddress": "string",
+    "billingAddressComplement": "string",
+    "billingCity": "string",
+    "billingPostalCode": "string",
+    "billingCountry": "string"
+  }
+}
+
+docs {
+  User - Update current user profile
+}

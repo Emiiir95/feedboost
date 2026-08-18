@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    },
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "noImplicitAny": true,
+    "strict": true,
+    "removeComments": true,
+    "preserveConstEnums": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "strictPropertyInitialization": false,
+    "noUnusedLocals": true,
+    "jsx": "react-jsx",
+    "esModuleInterop": true,
+    "types": ["node", "vitest", "reflect-metadata"],
+    "outDir": "dist"
+  },
+  "include": [
+    "src/**/*",
+    "src/**/*.json",
+    ".eslintrc.js",
+    ".prettierrc.js",
+    "vitest.config.container.ts",
+    "vitest.config.unit.ts"
+  ],
+  "outDir": "dist",
+  "exclude": ["node_modules", "dist"]
+}

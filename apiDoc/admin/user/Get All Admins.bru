@@ -1,0 +1,24 @@
+meta {
+  name: Get All Admins
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}/admin/user/admins
+  body: none
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  User - Get all admins
+}

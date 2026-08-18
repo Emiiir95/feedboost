@@ -1,0 +1,4 @@
+{
+  "PASSWORD_COMPLEXITY": "Le mot de passe doit contenir au moins 6 caractères, une majuscule et une minuscule",
+  "SLUG_FORMAT": "Le format du slug est invalide. Utilisez uniquement des lettres minuscules, des chiffres et des tirets"
+}

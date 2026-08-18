@@ -1,0 +1,109 @@
+sequenceDiagram
+
+    actor Admin
+    actor Client
+    participant Stripe
+    participant Webhook
+    participant System
+
+    Note over Admin,System: 🟢 FLUX 1 - Paiement carte direct (capture automatique)
+
+    Client->>Stripe: Saisie carte (PaymentIntent)
+    Stripe-->>Webhook: payment_intent.created
+    Webhook->>System: createOrUpdateTravelReservationPayment
+    Note right of System: Status → WAITING_FOR_PAYMENT<br/>Paiement enregistré
+
+    Stripe-->>Webhook: payment_intent.succeeded
+    Webhook->>System: createOrUpdateTravelReservationPayment
+    Note right of System: Status → SUCCEEDED<br/>Argent débité immédiatement<br/>MAJ statut réservation
+
+    Note over Admin,System: 🔵 FLUX 2 - Checkout Session (lien de paiement admin - optionnel)
+
+    Admin->>System: Génère lien de paiement (BO)
+    System->>Stripe: checkoutSession.create()
+    Stripe-->>System: URL checkout
+    Admin->>Client: Envoi du lien par email/SMS
+
+    alt Client paie à temps
+        Client->>Stripe: Ouvre le lien et paie
+        Stripe-->>Webhook: payment_intent.created
+        Webhook->>System: createOrUpdateTravelReservationPayment
+        Note right of System: Status → WAITING_FOR_PAYMENT<br/>Paiement enregistré
+
+        Stripe-->>Webhook: payment_intent.succeeded
+        Webhook->>System: createOrUpdateTravelReservationPayment
+        Note right of System: Status → SUCCEEDED<br/>Argent débité immédiatement
+    else Session expirée
+        Note over Client: Le client n'ouvre pas<br/>le lien à temps
+
+        Stripe-->>Webhook: checkout.session.expired
+        Webhook->>System: markTravelReservationPaymentAsFailed
+        Note right of System: Status → EXPIRED<br/>Session expirée
+    end
+
+    Note over Admin,System: 🟤 FLUX 3 - Paiement asynchrone (prélévement SEPA...)
+
+    Client->>Stripe: Initie paiement async (PaymentIntent)
+    Stripe-->>Webhook: payment_intent.created
+    Webhook->>System: createOrUpdateTravelReservationPayment
+    Note right of System: Status → WAITING_FOR_PAYMENT<br/>Paiement enregistré
+
+    Stripe-->>Webhook: payment_intent.processing
+    Webhook->>System: markTravelReservationPaymentAsProcessing
+    Note right of System: Status → PROCESSING<br/>En attente confirmation bancaire
+
+    Stripe-->>Webhook: payment_intent.succeeded
+    Webhook->>System: createOrUpdateTravelReservationPayment
+    Note right of System: Status → SUCCEEDED<br/>Paiement confirmé
+
+    Note over Admin,System: 🔴 FLUX 4 - Échec du paiement
+
+    Client->>Stripe: Saisie carte invalide (PaymentIntent)
+    Stripe-->>Webhook: payment_intent.created
+    Webhook->>System: createOrUpdateTravelReservationPayment
+    Note right of System: Status → WAITING_FOR_PAYMENT<br/>Paiement enregistré
+
+    Stripe-->>Webhook: payment_intent.payment_failed
+    Webhook->>System: markTravelReservationPaymentAsFailed
+    Note right of System: Status → FAILED<br/>Carte refusée
+
+    Note over Admin,System: 🟡 FLUX 5 - Paiement annulé
+
+    Stripe-->>Webhook: payment_intent.canceled
+    Webhook->>System: markTravelReservationPaymentAsFailed
+    Note right of System: Status → FAILED<br/>Paiement annulé
+
+    Note over Admin,System: 🟣 FLUX 6 - Remboursement (initié par admin)
+
+    Admin->>Stripe: Remboursement via dashboard Stripe ou System
+    Stripe-->>Webhook: charge.refunded
+    Webhook->>System: markTravelReservationPaymentAsRefunded
+    Note right of System: Status → REFUNDED<br/>(ou SUCCEEDED si partiel)
+
+    Note over Admin,System: 🟠 FLUX 7 - Litige client (Dispute)
+
+    Client->>Stripe: Conteste le paiement (banque)
+    Stripe-->>Webhook: charge.dispute.created
+    Webhook->>System: disputeStartTravelReservationPayment
+    Note right of System: Status → DISPUTING<br/>Litige ouvert
+
+    alt Litige gagné (merchant)
+        Stripe-->>Webhook: charge.dispute.closed (won)
+        Webhook->>System: disputeEndTravelReservationPayment
+        Note right of System: Status → SUCCEEDED<br/>Litige gagné, argent conservé
+    else Litige perdu (client gagne)
+        Stripe-->>Webhook: charge.dispute.closed (lost)
+        Webhook->>System: disputeEndTravelReservationPayment
+        Note right of System: Status → REFUNDED<br/>Litige perdu, argent rendu
+    end
+
+    Note over Admin,System: ⚫ FLUX 8 - Annulation réservation (Cancel & Refund)
+
+    Admin->>System: Annule réservation (BO) - cancelAndRefundTravelReservationUseCase
+
+    alt Paiements SUCCEEDED à rembourser
+        System->>Stripe: refund.create()
+        Stripe-->>Webhook: charge.refunded
+        Webhook->>System: markTravelReservationPaymentAsRefunded
+        Note right of System: Status → REFUNDED
+    end

@@ -1,0 +1,109 @@
+{
+  "breadcrumb": {
+    "home": "Accueil",
+    "blog": "Blog"
+  },
+  "seo": {
+    "default": {
+      "title": "Webapp Starter",
+      "description": "Un template de webapp Next.js moderne avec blog et contact.",
+      "siteName": "Webapp Starter",
+      "keywords": "webapp, starter, nextjs, blog, contact"
+    },
+    "contact": {
+      "templateTitle": "Contactez-Nous",
+      "description": "Vous avez des questions ? Contactez-nous dès maintenant."
+    },
+    "actuality": {
+      "templateTitle": "Blog",
+      "description": "Découvrez les dernières actualités et articles de notre blog."
+    }
+  },
+  "form": {
+    "validation": {
+      "required": "Ce champ est obligatoire",
+      "invalidEmail": "L'adresse email est invalide",
+      "invalidUrl": "L'URL est invalide",
+      "invalidString": "Valeur invalide",
+      "tooSmall": "Valeur trop courte",
+      "tooBig": "Valeur trop longue",
+      "invalidType": "Type invalide",
+      "invalidEnumValue": "Valeur non autorisée",
+      "invalidField": "Champ invalide",
+      "invalidPhone": "Le numéro de téléphone est invalide"
+    }
+  },
+  "navbar": {
+    "blog": "Blog",
+    "contactUs": "Contact"
+  },
+  "footer": {
+    "allRights": "Tous droits réservés",
+    "snowpact": "En partenariat avec Snowpact"
+  },
+  "notFoundPage": {
+    "heroLittleTitle": "Oups !",
+    "heroTitle": "Page introuvable",
+    "pageNotFound": "La page que vous recherchez n'existe pas.",
+    "backToHome": "Retour à l'accueil"
+  },
+  "homePage": {
+    "title": "Bienvenue sur Webapp Starter",
+    "description": "Un template Next.js moderne et minimaliste pour démarrer vos projets web. Blog intégré, formulaire de contact, et plus encore."
+  },
+  "common": {
+    "close": "Fermer",
+    "goBack": "Retour",
+    "edit": "Modifier",
+    "choose": "Choisir",
+    "noResult": "Aucun résultat"
+  },
+  "contact": {
+    "address": "Adresse",
+    "email": "Email",
+    "phone": "Téléphone"
+  },
+  "actualityPage": {
+    "noActuality": "Aucun article disponible",
+    "littleTitle": "notre",
+    "title": "blog",
+    "blog": "Blog",
+    "suggestion": "Vous aimerez peut-être ?"
+  },
+  "socialNetworkBlock": {
+    "littleTitle": "Partager, c'est soutenir !",
+    "title": "Parlez-en autour de vous",
+    "shareOnFb": "Partager sur Facebook",
+    "shareOnWhatsapp": "Partager sur WhatsApp",
+    "shareOnEmail": "Partager par Email",
+    "copyLink": "Copier le lien",
+    "copied": "Lien copié !"
+  },
+  "pagination": {
+    "previous": "Préc",
+    "next": "Suiv"
+  },
+  "contactPage": {
+    "littleTitle": "Nous",
+    "title": "Contacter",
+    "successMessage": {
+      "thanks": "Merci !",
+      "messageReceived": "Votre message a été reçu",
+      "answerSoon": "Nous vous répondrons prochainement."
+    },
+    "errorMessage": {
+      "error": "Erreur lors de l'envoi du message"
+    },
+    "question": "Vous avez une question ?",
+    "contactUs": "Contactez-nous via ce formulaire :",
+    "form": {
+      "title": "Votre message",
+      "name": "Nom et Prénom",
+      "phone": "Téléphone",
+      "email": "Email",
+      "message": "Message",
+      "buttonLabel": "Envoyer",
+      "loadingButtonLabel": "Envoi en cours..."
+    }
+  }
+}

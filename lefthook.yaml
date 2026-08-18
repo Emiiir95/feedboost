@@ -1,0 +1,24 @@
+pre-commit:
+  commands:
+    typecheck:
+      run: pnpm -r run typecheck
+
+commit-msg:
+  commands:
+    conventional:
+      # Local hygiene only — PRs are squash-merged, so the landing commit is the PR
+      # title (enforced in CI by the pr-title job). Keeps local history clean.
+      run: |
+        head -n1 {1} | grep -qE '^(Merge |Revert |fixup! |(feat|fix|chore|perf|refactor|docs|test|ci|build|style|revert)(\([^)]+\))?!?: .+)' || {
+          echo "❌ Commit message must follow Conventional Commits: type(scope): subject"
+          echo "   types: feat|fix|chore|perf|refactor|docs|test|ci|build|style|revert"
+          exit 1
+        }
+
+pre-push:
+  parallel: true
+  commands:
+    typecheck:
+      run: pnpm -r run typecheck
+    lint:
+      run: pnpm run lint --quiet

@@ -1,0 +1,31 @@
+
+# Dependency directories
+node_modules/
+
+# Build files
+dist/
+.next/
+
+# Environment variables
+.env
+
+.DS_Store
+tsconfig.tsbuildinfo
+
+# SDK
+packages/sdk/src/*
+
+# Serena MCP cache
+.serena/cache/
+.serena/memories/
+
+# Expo
+.expo/
+
+# Claude
+.claude/settings.local.json
+
+feedboost
+
+# Temporary files
+tmp/

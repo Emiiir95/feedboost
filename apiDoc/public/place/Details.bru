@@ -1,0 +1,19 @@
+meta {
+  name: Details
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{url}}/public/place/details/{{placeId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Place - Get details
+}

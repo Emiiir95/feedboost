@@ -1,0 +1,19 @@
+meta {
+  name: Autocomplete
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}/public/place/autocomplete
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Place - Autocomplete suggestions
+}

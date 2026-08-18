@@ -1,0 +1,81 @@
+sequenceDiagram
+    title Flux de reservation, paiement, paiement manuel, annulation et remboursement
+
+    actor ABO as Admin
+    actor CW as Client
+    participant SYS as Systeme
+    participant STRIPE as Stripe
+
+    %% ====================== SCENARIO PRINCIPAL ======================
+
+        CW->>CW: Debut de reservation dans la webapp
+
+        CW->>SYS: Finalisation de la reservation
+        SYS->>SYS: Mise a jour du statut → PENDING_PAYMENT_METHOD
+        Note right of SYS: STATUT = PENDING_PAYMENT_METHOD
+
+        CW->>SYS: Demande de generation de formulaire Stripe
+        SYS->>STRIPE: Creation payment intent (capture automatique)
+        STRIPE->>SYS: Envoie de la config de paiement stripe
+        SYS->>CW: Affichage du formulaire Stripe
+        CW->>CW: Saisie et soumission du formulaire
+        CW->>STRIPE: Envoie de la methode de paiement
+        STRIPE-->>SYS: Webhook payment_intent.succeeded
+
+
+        alt Paiement partiel (< total)
+            SYS->>SYS: Mise a jour du statut → PENDING_PAYMENT
+            Note right of SYS: STATUT = PENDING_PAYMENT
+        else Paiement complet (>= total)
+            SYS->>SYS: Mise a jour du statut → TO_VALIDATE
+            Note right of SYS: STATUT = TO_VALIDATE
+        end
+
+    %% ====================== SCENARIO PAIEMENT MANUEL ======================
+    rect rgb(225,245,255)
+    opt SCENARIO OPTIONNEL — Paiement manuel (admin)
+        ABO->>SYS: Enregistrer un paiement manuel
+        SYS->>SYS: Enregistrement du paiement
+        alt Total paiements < prix reservation
+            SYS->>SYS: Statut reste PENDING_PAYMENT ou PENDING_PAYMENT_METHOD
+        else Total paiements >= prix reservation
+            SYS->>SYS: Mise a jour du statut → TO_VALIDATE
+            Note right of SYS: STATUT = TO_VALIDATE
+        end
+    end
+    end
+
+%% ====================== SCENARIO VALIDATION ======================
+   ABO->>SYS: Validation de la reservation
+   SYS->>SYS: Mise a jour du statut → VALIDATED
+   Note right of SYS: STATUT = VALIDATED
+
+
+    %% ====================== SCENARIO ANNULATION ======================
+    rect rgb(255,230,230)
+    opt SCENARIO OPTIONNEL — Annulation reservation (CGV)
+
+        alt Annulation par client
+            CW->>SYS: Demander l'annulation
+        else Annulation par admin
+            ABO->>SYS: Forcer une annulation
+        end
+
+        SYS->>SYS: Appliquer les CGV<br/>Calculer remboursement eventuel
+
+        %% Le statut passe en CANCELED avant de savoir s'il y a remboursement
+        SYS->>SYS: Mise a jour du statut → CANCELED
+        Note right of SYS: STATUT = CANCELED (rembourse ou non)
+
+        alt debt_from_client (balance < 0)
+            SYS->>SYS: Creer paymentDue (WAITING_FOR_PAYMENT)
+
+        else no_action (balance = 0)
+            SYS->>SYS: Rien a faire
+
+        else refund_to_client (balance > 0)
+            SYS->>STRIPE: Rembourser paiements SUCCEEDED
+            SYS->>SYS: Si echec/manuel → creer paymentDue (NEED_TO_REFUND)
+        end
+    end
+    end

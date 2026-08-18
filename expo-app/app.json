@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Feedboost",
+    "slug": "feedboost",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "feedboost",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-font"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.feedboost.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F4F9FF"
+      },
+      "package": "com.feedboost.app"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

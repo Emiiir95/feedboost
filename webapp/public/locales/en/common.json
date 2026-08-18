@@ -1,0 +1,109 @@
+{
+  "breadcrumb": {
+    "home": "Home",
+    "blog": "Blog"
+  },
+  "seo": {
+    "default": {
+      "title": "Webapp Starter",
+      "description": "A modern Next.js webapp template with blog and contact.",
+      "siteName": "Webapp Starter",
+      "keywords": "webapp, starter, nextjs, blog, contact"
+    },
+    "contact": {
+      "templateTitle": "Contact Us",
+      "description": "Have any questions? Contact us now."
+    },
+    "actuality": {
+      "templateTitle": "Blog",
+      "description": "Discover the latest news and articles from our blog."
+    }
+  },
+  "form": {
+    "validation": {
+      "required": "This field is required",
+      "invalidEmail": "Invalid email address",
+      "invalidUrl": "Invalid URL",
+      "invalidString": "Invalid value",
+      "tooSmall": "Value too short",
+      "tooBig": "Value too long",
+      "invalidType": "Invalid type",
+      "invalidEnumValue": "Invalid value",
+      "invalidField": "Invalid field",
+      "invalidPhone": "Invalid phone number"
+    }
+  },
+  "navbar": {
+    "blog": "Blog",
+    "contactUs": "Contact"
+  },
+  "footer": {
+    "allRights": "All rights reserved",
+    "snowpact": "In partnership with Snowpact"
+  },
+  "notFoundPage": {
+    "heroLittleTitle": "Oops!",
+    "heroTitle": "Page not found",
+    "pageNotFound": "The page you are looking for does not exist.",
+    "backToHome": "Back to home"
+  },
+  "homePage": {
+    "title": "Welcome to Webapp Starter",
+    "description": "A modern and minimalist Next.js template to kickstart your web projects. Built-in blog, contact form, and more."
+  },
+  "common": {
+    "close": "Close",
+    "goBack": "Back",
+    "edit": "Edit",
+    "choose": "Choose",
+    "noResult": "No results"
+  },
+  "contact": {
+    "address": "Address",
+    "email": "Email",
+    "phone": "Phone"
+  },
+  "actualityPage": {
+    "noActuality": "No articles available",
+    "littleTitle": "our",
+    "title": "blog",
+    "blog": "Blog",
+    "suggestion": "You might also like"
+  },
+  "socialNetworkBlock": {
+    "littleTitle": "Sharing is caring!",
+    "title": "Spread the word",
+    "shareOnFb": "Share on Facebook",
+    "shareOnWhatsapp": "Share on WhatsApp",
+    "shareOnEmail": "Share by Email",
+    "copyLink": "Copy link",
+    "copied": "Link copied!"
+  },
+  "pagination": {
+    "previous": "Prev",
+    "next": "Next"
+  },
+  "contactPage": {
+    "littleTitle": "Contact",
+    "title": "Us",
+    "successMessage": {
+      "thanks": "Thank you!",
+      "messageReceived": "Your message has been received",
+      "answerSoon": "We will get back to you soon."
+    },
+    "errorMessage": {
+      "error": "Error sending message"
+    },
+    "question": "Have a question?",
+    "contactUs": "Contact us using this form:",
+    "form": {
+      "title": "Your message",
+      "name": "Full Name",
+      "phone": "Phone",
+      "email": "Email",
+      "message": "Message",
+      "buttonLabel": "Send",
+      "loadingButtonLabel": "Sending..."
+    }
+  }
+}

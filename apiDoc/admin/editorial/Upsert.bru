@@ -1,0 +1,47 @@
+meta {
+  name: Upsert
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{url}}/admin/editorial
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "page": "home",
+    "lang": "fr",
+    "keys": {
+      "title": "Main Title",
+      "subtitle": "Subtitle",
+      "description": "Page description",
+      "contactEmail": "contact@example.com",
+      "benefits": [
+        "Benefit 1",
+        "Benefit 2",
+        "Benefit 3"
+      ],
+      "features": [
+        "Feature 1",
+        "Feature 2"
+      ]
+    },
+    "mode": "complete"
+  }
+}
+
+docs {
+  Editorial - Upsert editorial
+}

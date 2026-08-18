@@ -1,0 +1,26 @@
+meta {
+  name: Resend Validation Email
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{url}}/public/auth/resend-validation-email
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "user@example.com",
+    "token": "string"
+  }
+}
+
+docs {
+  Auth - Resend validation email
+}

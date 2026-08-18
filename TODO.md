@@ -1,0 +1,2 @@
+- [ ] Forgot password (back-office + endpoint with mail)
+- [ ] Invitation (admin with mail) 

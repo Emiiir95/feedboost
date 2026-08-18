@@ -1,0 +1,168 @@
+name: Deploy Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to deploy (e.g., v1.0.0)"
+        required: true
+        type: string
+      run_migrations:
+        description: "Run Database Migrations (use AUTO_MIGRATION=true env var instead)"
+        required: false
+        type: boolean
+        default: false
+
+# Prevent concurrent production deployments
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  GCP_REGION: europe-west1
+  GCP_PROJECT_ID: project-production
+  SERVICE_NAME: app-service
+  RELEASE_TAG: ${{ inputs.release_tag }}
+
+jobs:
+  # ================================================
+  # Validate Release Tag
+  # ================================================
+  validate-release:
+    name: Validate Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    outputs:
+      tag_exists: ${{ steps.check-tag.outputs.exists }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check if tag exists
+        id: check-tag
+        run: |
+          if git rev-parse "${{ env.RELEASE_TAG }}" >/dev/null 2>&1; then
+            echo "✅ Tag ${{ env.RELEASE_TAG }} exists"
+            echo "exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "❌ Tag ${{ env.RELEASE_TAG }} does not exist"
+            echo "exists=false" >> $GITHUB_OUTPUT
+            exit 1
+          fi
+
+      - name: Show release info
+        run: |
+          echo "## 🚀 Production Deployment" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Release Tag:** ${{ env.RELEASE_TAG }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Project:** ${{ env.GCP_PROJECT_ID }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Region:** ${{ env.GCP_REGION }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Service:** ${{ env.SERVICE_NAME }}" >> $GITHUB_STEP_SUMMARY
+
+  # ================================================
+  # Deploy Monorepo to Production
+  # ================================================
+  deploy-production:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: validate-release
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY_PROD }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Build Docker Image with Cache
+        run: |
+          gcloud builds submit \
+            --config cloudbuild-production.yaml \
+            --project ${{ env.GCP_PROJECT_ID }} \
+            --substitutions=COMMIT_SHA=${{ github.sha }},_RELEASE_TAG=${{ env.RELEASE_TAG }}
+
+      - name: Deploy to Cloud Run (Production)
+        run: |
+          gcloud run deploy ${{ env.SERVICE_NAME }} \
+            --image europe-west1-docker.pkg.dev/${{ env.GCP_PROJECT_ID }}/docker-cache/seoul:${{ env.RELEASE_TAG }} \
+            --project ${{ env.GCP_PROJECT_ID }} \
+            --region ${{ env.GCP_REGION }} \
+            --platform managed \
+            --allow-unauthenticated \
+            --min-instances=0 \
+            --max-instances=10 \
+            --memory=2Gi \
+            --cpu=2 \
+            --timeout=300s \
+            --cpu-boost `# Temporary CPU boost during startup (~10s) for faster cold starts` \
+            --set-env-vars="LOG_LEVEL=info" \
+            --set-env-vars="DB_NAME=postgres" \
+            --set-env-vars="DB_HOST=${{ env.GCP_PROJECT_ID }}:${{ env.GCP_REGION }}:app-db" \
+            --set-env-vars="DB_PORT=5432" \
+            --set-env-vars="DB_USER=postgres" \
+            --set-env-vars="ACCESS_TOKEN_EXPIRATION=1800" \
+            --set-env-vars="REFRESH_TOKEN_EXPIRATION=604800" \
+            --set-env-vars="ACCOUNT_TOKEN_EXPIRATION=1800" \
+            --set-env-vars="BACKEND_HOST=backend.example.com" \
+            --set-env-vars="ADMIN_HOST=admin.example.com" \
+            --set-env-vars="WEBAPP_HOST=example.com" \
+            --set-env-vars="SERVER_API_ORIGIN=http://127.0.0.1:8085" \
+            --set-env-vars="DB_SOCKET_CONNECTION=true" \
+            --set-env-vars="AUTO_MIGRATION=${{ inputs.run_migrations }}" \
+            --set-env-vars="NODE_ENV=production" \
+            --set-env-vars="ENVIRONMENT=production" \
+            --set-env-vars="GOOGLE_CLOUD_STORAGE_MEDIA_BUCKET_NAME=app-media" \
+            --set-env-vars="GOOGLE_CLOUD_STORAGE_PRIVATE_BUCKET_NAME=app-private" \
+            --set-env-vars="MAILJET_SANDBOX_MODE=false" \
+            --set-secrets="DB_PASSWORD=DB_PASSWORD:latest" \
+            --set-secrets="ACCESS_TOKEN_SECRET=ACCESS_TOKEN_SECRET:latest" \
+            --set-secrets="REFRESH_TOKEN_SECRET=REFRESH_TOKEN_SECRET:latest" \
+            --set-secrets="ACCOUNT_TOKEN_SECRET=ACCOUNT_TOKEN_SECRET:latest" \
+            --set-secrets="MAILJET_API_KEY=MAILJET_API_KEY:latest" \
+            --set-secrets="MAILJET_API_SECRET=MAILJET_API_SECRET:latest" \
+            --set-secrets="POSTMARK_SERVER_TOKEN=POSTMARK_SERVER_TOKEN:latest" \
+            --set-secrets="SUPERADMIN_LOGIN=SUPERADMIN_LOGIN:latest" \
+            --set-secrets="SUPERADMIN_PASSWORD=SUPERADMIN_PASSWORD:latest" \
+            --set-secrets="DB_USER_DASHBOARD_PGBOSS=DB_USER_DASHBOARD_PGBOSS:latest" \
+            --set-secrets="DB_PASSWORD_DASHBOARD_PGBOSS=DB_PASSWORD_DASHBOARD_PGBOSS:latest" \
+            --add-cloudsql-instances="${{ env.GCP_PROJECT_ID }}:${{ env.GCP_REGION }}:app-db"
+
+      - name: Get Service URL
+        id: service-url
+        run: |
+          URL=$(gcloud run services describe ${{ env.SERVICE_NAME }} \
+            --project=${{ env.GCP_PROJECT_ID }} \
+            --region=${{ env.GCP_REGION }} \
+            --format='value(status.url)')
+          echo "url=$URL" >> $GITHUB_OUTPUT
+          echo "✅ Service deployed to: $URL"
+
+      - name: Deployment Summary
+        run: |
+          echo "## 🎉 Production Deployment Complete" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Release Tag:** ${{ env.RELEASE_TAG }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Environment:** Production" >> $GITHUB_STEP_SUMMARY
+          echo "**Project:** ${{ env.GCP_PROJECT_ID }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Region:** ${{ env.GCP_REGION }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Service:** ${{ env.SERVICE_NAME }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**URL:** ${{ steps.service-url.outputs.url }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "✅ Deployment successful!" >> $GITHUB_STEP_SUMMARY

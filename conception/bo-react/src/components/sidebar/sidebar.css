@@ -1,0 +1,215 @@
+/* ====== Shell ====== */
+.sb {
+  width: var(--fb-sidebar-w);
+  height: 100vh;
+  background: var(--fb-sidebar-bg);
+  border-right: 1px solid var(--fb-border);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px 14px;
+  gap: 6px;
+}
+
+/* ====== Labels de section ====== */
+.sb-label {
+  font-size: 12px;
+  color: var(--fb-label);
+  padding: 10px 10px 6px;
+  letter-spacing: 0.2px;
+}
+
+/* ====== Sélecteur de boutique ====== */
+.sb-shop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px;
+  background: var(--fb-surface);
+  border: 1px solid var(--fb-border-strong);
+  border-radius: var(--fb-radius);
+}
+.sb-shop__icon {
+  color: var(--fb-text-muted);
+}
+.sb-shop__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.sb-shop__name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fb-text);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sb-shop__count {
+  font-size: 12.5px;
+  color: var(--fb-text-dim);
+  line-height: 1.1;
+}
+.sb-shop__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.sb-iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--fb-text-muted);
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.sb-iconbtn:hover {
+  background: var(--fb-surface-hover);
+  color: var(--fb-text);
+}
+
+/* ====== Navigation ====== */
+.sb-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sb-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: var(--fb-radius-sm);
+  color: var(--fb-text-muted);
+  font-size: 14.5px;
+  text-align: left;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.sb-item:hover {
+  background: var(--fb-surface-hover);
+  color: var(--fb-text);
+}
+.sb-item.is-active {
+  background: var(--fb-surface-active);
+  color: var(--fb-text);
+}
+.sb-item__label {
+  flex: 1 1 auto;
+}
+.sb-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--fb-gold);
+  color: #1a1400;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ====== Spacer ====== */
+.sb-spacer {
+  flex: 1 1 auto;
+}
+
+/* ====== Carte affiliation ====== */
+.sb-aff {
+  background: var(--fb-surface);
+  border: 1px solid var(--fb-gold-border);
+  border-radius: var(--fb-radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sb-aff__head {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.sb-aff__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--fb-gold-soft);
+  color: var(--fb-gold);
+  flex: 0 0 auto;
+}
+.sb-aff__text {
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--fb-text);
+}
+.sb-aff__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--fb-radius-sm);
+  border: 1px solid var(--fb-gold-border);
+  background: var(--fb-gold-soft);
+  color: var(--fb-gold-strong);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.12s ease;
+}
+.sb-aff__cta:hover {
+  background: rgba(227, 179, 65, 0.16);
+}
+
+/* ====== Compte utilisateur ====== */
+.sb-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 8px 2px;
+}
+.sb-user__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--fb-avatar-bg);
+  color: var(--fb-avatar-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  flex: 0 0 auto;
+}
+.sb-user__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.sb-user__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fb-text);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sb-user__email {
+  font-size: 12.5px;
+  color: var(--fb-text-dim);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

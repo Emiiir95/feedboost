@@ -1,0 +1,38 @@
+{
+  "errors": {
+    "commonApi": "Une erreur est survenue"
+  },
+  "common": {
+    "submit": "Valider"
+  },
+  "input": {
+    "email": "Email",
+    "password": "Mot de passe"
+  },
+  "home": {
+    "title": "Expo App",
+    "subtitle": "Bienvenue sur l'application",
+    "welcome": "Bienvenue !",
+    "profile": "Mon profil",
+    "logout": "Se déconnecter"
+  },
+  "login": {
+    "title": "Connexion",
+    "email": "Email",
+    "emailPlaceholder": "votre@email.com",
+    "password": "Mot de passe",
+    "passwordPlaceholder": "Votre mot de passe",
+    "submit": "Se connecter",
+    "error": "Email ou mot de passe incorrect"
+  },
+  "profile": {
+    "title": "Profil",
+    "infoTitle": "Informations",
+    "infoDescription": "Détails de votre compte",
+    "role": "Rôle",
+    "roleValue": "Utilisateur",
+    "status": "Statut",
+    "statusValue": "Actif",
+    "logout": "Se déconnecter"
+  }
+}

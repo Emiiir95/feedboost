@@ -1,0 +1,41 @@
+meta {
+  name: Update
+  type: http
+  seq: 2
+}
+
+patch {
+  url: {{url}}/admin/blogpost/{{blogpostId}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "slug": "string",
+    "title": "string",
+    "extract": "string",
+    "status": "DRAFT",
+    "content": "string",
+    "imageUrl": "https://example.com",
+    "lang": "string",
+    "domain": "string",
+    "tags": [
+      "string"
+    ],
+    "videoUrl": "https://example.com"
+  }
+}
+
+docs {
+  Blogpost - Update blogpost
+}

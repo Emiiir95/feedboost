@@ -1,0 +1,31 @@
+:root {
+  /* Fond & surfaces (thème near-black) */
+  --fb-bg: #0a0a0a;
+  --fb-sidebar-bg: #171717;
+  --fb-surface: #212121;
+  --fb-surface-hover: #262626;
+  --fb-surface-active: #2f2f2f;
+  --fb-border: #2b2b2b;
+  --fb-border-strong: #383838;
+
+  /* Texte */
+  --fb-text: #ededed;
+  --fb-text-muted: #9a9a9a;
+  --fb-text-dim: #6f6f6f;
+  --fb-label: #7c7c7c;
+
+  /* Accent doré / ambre */
+  --fb-gold: #e3b341;
+  --fb-gold-strong: #f0c14b;
+  --fb-gold-soft: rgba(227, 179, 65, 0.10);
+  --fb-gold-border: rgba(227, 179, 65, 0.30);
+
+  /* Avatar */
+  --fb-avatar-bg: #3a3a3a;
+  --fb-avatar-text: #d4d4d4;
+
+  /* Métriques */
+  --fb-sidebar-w: 288px;
+  --fb-radius: 12px;
+  --fb-radius-sm: 9px;
+}

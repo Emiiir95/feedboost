@@ -1,0 +1,37 @@
+meta {
+  name: Update
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{url}}/admin/user/{{userId}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "firstName": "string",
+    "lastName": "string",
+    "phoneNumber": "string",
+    "admin": false,
+    "role": "USER",
+    "permissions": [
+      "ahi"
+    ]
+  }
+}
+
+docs {
+  User - Update user
+}
