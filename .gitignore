@@ -9,6 +9,11 @@ dist/
 # Environment variables
 .env
 
+# Secrets / service-account credentials (never commit)
+backend/feedboost-dev-storage.json
+*-storage.json
+*.serviceaccount.json
+
 .DS_Store
 tsconfig.tsbuildinfo
 
