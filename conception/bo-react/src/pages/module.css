@@ -1,0 +1,86 @@
+/* Styles partagés des modules simples (Arborescence, Collections, Articles, Générations) */
+
+.mod-list {
+  display: flex;
+  flex-direction: column;
+}
+.mod-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 8px;
+  border-top: 1px solid var(--fb-border);
+}
+.mod-row:last-child {
+  border-bottom: 1px solid var(--fb-border);
+}
+.mod-row__icon {
+  color: var(--fb-text-muted);
+  display: inline-flex;
+}
+.mod-row__main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mod-row__title {
+  font-size: 14.5px;
+  color: var(--fb-text);
+}
+.mod-row__sub {
+  font-size: 12.5px;
+  color: var(--fb-text-dim);
+  margin-top: 2px;
+}
+.mod-row__meta {
+  font-size: 13px;
+  color: var(--fb-text-muted);
+  white-space: nowrap;
+}
+
+/* Arborescence */
+.tree {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tree__node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  color: var(--fb-text);
+  font-size: 14px;
+}
+.tree__node:hover {
+  background: var(--fb-surface-hover);
+}
+.tree__node--child {
+  margin-left: 26px;
+  color: var(--fb-text-muted);
+  font-size: 13.5px;
+}
+.tree__count {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: var(--fb-text-dim);
+}
+
+/* Générations */
+.gen-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--fb-gold-border);
+  background: var(--fb-gold-soft);
+  color: var(--fb-gold-strong);
+}
+.gen-cost {
+  font-size: 13px;
+  color: var(--fb-text-muted);
+  font-variant-numeric: tabular-nums;
+}

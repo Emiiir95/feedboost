@@ -19,6 +19,58 @@
 }
 
 /* ====== Sélecteur de boutique ====== */
+.sb-shop-wrap {
+  position: relative;
+}
+.sb-shop__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  padding: 6px;
+  border-radius: var(--fb-radius);
+  background: var(--fb-surface);
+  border: 1px solid var(--fb-border-strong);
+  box-shadow: var(--fb-shadow);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sb-shop__opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  color: var(--fb-text-muted);
+  text-align: left;
+}
+.sb-shop__opt:hover {
+  background: var(--fb-surface-hover);
+  color: var(--fb-text);
+}
+.sb-shop__opt.is-active {
+  color: var(--fb-text);
+}
+.sb-shop__opttext {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.sb-shop__optname {
+  font-size: 14px;
+  font-weight: 600;
+}
+.sb-shop__optdomain {
+  font-size: 11.5px;
+  color: var(--fb-text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .sb-shop {
   display: flex;
   align-items: center;
@@ -70,6 +122,11 @@
 .sb-iconbtn:hover {
   background: var(--fb-surface-hover);
   color: var(--fb-text);
+}
+.sb-iconbtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: none;
 }
 
 /* ====== Navigation ====== */

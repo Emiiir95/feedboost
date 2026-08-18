@@ -1,5 +1,6 @@
-:root {
-  /* Fond & surfaces (thème near-black) */
+/* ====== Thème SOMBRE (défaut) ====== */
+:root,
+:root[data-theme='dark'] {
   --fb-bg: #0a0a0a;
   --fb-sidebar-bg: #171717;
   --fb-surface: #212121;
@@ -8,24 +9,63 @@
   --fb-border: #2b2b2b;
   --fb-border-strong: #383838;
 
-  /* Texte */
   --fb-text: #ededed;
   --fb-text-muted: #9a9a9a;
   --fb-text-dim: #6f6f6f;
   --fb-label: #7c7c7c;
 
-  /* Accent doré / ambre */
   --fb-gold: #e3b341;
   --fb-gold-strong: #f0c14b;
   --fb-gold-soft: rgba(227, 179, 65, 0.10);
   --fb-gold-border: rgba(227, 179, 65, 0.30);
 
-  /* Avatar */
   --fb-avatar-bg: #3a3a3a;
   --fb-avatar-text: #d4d4d4;
 
-  /* Métriques */
+  --fb-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* ====== Thème CLAIR ====== */
+:root[data-theme='light'] {
+  --fb-bg: #ffffff;
+  --fb-sidebar-bg: #f7f7f8;
+  --fb-surface: #f1f1f3;
+  --fb-surface-hover: #ececee;
+  --fb-surface-active: #e4e4e8;
+  --fb-border: #e6e6e9;
+  --fb-border-strong: #d7d7dc;
+
+  --fb-text: #1b1b1f;
+  --fb-text-muted: #5c5c63;
+  --fb-text-dim: #8a8a91;
+  --fb-label: #6b6b72;
+
+  --fb-gold: #b7860f;
+  --fb-gold-strong: #9a6f0c;
+  --fb-gold-soft: rgba(183, 134, 15, 0.10);
+  --fb-gold-border: rgba(183, 134, 15, 0.32);
+
+  --fb-avatar-bg: #dcdce1;
+  --fb-avatar-text: #3a3a40;
+
+  --fb-shadow: 0 12px 32px rgba(20, 20, 30, 0.14);
+}
+
+/* ====== Métriques (communes) ====== */
+:root {
   --fb-sidebar-w: 288px;
   --fb-radius: 12px;
   --fb-radius-sm: 9px;
+}
+
+/* Transition douce lors du changement de thème */
+body,
+.sb,
+.card,
+.tb,
+.dt__row,
+.tabs,
+.input,
+.editor {
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }

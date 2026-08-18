@@ -1,0 +1,69 @@
+/* ====== Boutons partagés ====== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fb-text);
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  white-space: nowrap;
+}
+.btn--gold {
+  border: 1px solid var(--fb-gold-border);
+  background: var(--fb-gold-soft);
+  color: var(--fb-gold-strong);
+}
+.btn--gold:hover {
+  background: rgba(227, 179, 65, 0.18);
+}
+.btn--ghost {
+  border: 1px solid var(--fb-border-strong);
+  background: transparent;
+  color: var(--fb-text-muted);
+}
+.btn--ghost:hover {
+  background: var(--fb-surface-hover);
+  color: var(--fb-text);
+}
+.btn--block {
+  width: 100%;
+  justify-content: center;
+}
+.btn:disabled,
+.btn.is-disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ====== Badge de statut ====== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.badge--green {
+  color: #4ea87a;
+  background: rgba(78, 168, 122, 0.12);
+  border: 1px solid rgba(78, 168, 122, 0.28);
+}
+.badge--gray {
+  color: var(--fb-text-muted);
+  background: var(--fb-surface);
+  border: 1px solid var(--fb-border-strong);
+}
+
+/* ====== Checkbox (accent doré) ====== */
+input[type='checkbox'] {
+  accent-color: var(--fb-gold);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}

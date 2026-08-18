@@ -1,13 +1,21 @@
-import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import './sidebar.css';
 import { ShopSelector } from './ShopSelector';
 import { NavItem } from './NavItem';
 import { AffiliateCard } from './AffiliateCard';
 import { UserAccount } from './UserAccount';
-import { navMain, navOps, activeNavId } from '../../data/config';
+import { navMain, navOps } from '../../data/config';
+import { useStore } from '../../store/store';
 
 export function Sidebar() {
-  const [active, setActive] = useState(activeNavId);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { generations } = useStore();
+
+  const isActive = (path: string) =>
+    location.pathname === path || location.pathname.startsWith(path + '/');
+
+  const badgeFor = (id: string) => (id === 'generations' ? generations.length : undefined);
 
   return (
     <aside className="sb">
@@ -19,8 +27,8 @@ export function Sidebar() {
           <NavItem
             key={item.id}
             item={item}
-            active={active === item.id}
-            onClick={setActive}
+            active={isActive(item.path)}
+            onClick={() => navigate(item.path)}
           />
         ))}
       </nav>
@@ -31,8 +39,9 @@ export function Sidebar() {
           <NavItem
             key={item.id}
             item={item}
-            active={active === item.id}
-            onClick={setActive}
+            active={isActive(item.path)}
+            badge={badgeFor(item.id)}
+            onClick={() => navigate(item.path)}
           />
         ))}
       </nav>
